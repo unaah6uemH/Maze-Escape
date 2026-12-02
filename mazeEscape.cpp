@@ -139,7 +139,7 @@ void showMaze(const char map[ROWS][COLS + 1], const Player *player, int stageNum
     int row;
     int col;
 
-    printf("\n[STAGE %d]  HEALTH: %d  KEY: %s  MOVED: %d  SCORE: %d\n", stageNumber, player->health, player->hasKey ? "collected" : "not collected", player->moveCount, player->score);
+    printf("\n[STAGE %d]  HEALTH: %d  KEY: %s  MOVED: %d  SCORE: %d\n\n", stageNumber, player->health, player->hasKey ? "collected" : "not collected", player->moveCount, player->score);
 
     for (row = 0; row < ROWS; row++) {
         for (col = 0; col < COLS; col++) {
