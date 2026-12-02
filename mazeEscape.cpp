@@ -24,30 +24,27 @@ char maze[ROWS][COLS + 1] = {
 };
 
 void printMaze(Player player);
-int movePlayer(Player* player, char command);
+int movePlayer(Player *player, char command);
 int checkGameClear(Player player);
 
 int main(void) {
-    Player player = { 1, 1, 0, 0 };
-
+    Player player = {1, 1, 0, 0};
     char input[100];
     char command;
 
     printf("=== MAZE ESCAPE ===\n");
     printf("W: up  A: left  S: down  D: right\n");
-    printf("Find the K(key), then reach the E(End).\n");
+    printf("Find the key (K), then reach the exit (E).\n");
 
     while (1) {
         printMaze(player);
 
         if (checkGameClear(player)) {
-            printf("Success!\n");
-            printf("Moved: %d\n", player.moveCount);
+            printf("Escape Success! Moved: %d\n", player.moveCount);
             break;
         }
 
-        printf("W/A/S/D: move, Q: exit: ");
-
+        printf("W/A/S/D: Move, Q: End): ");
         if (fgets(input, sizeof(input), stdin) == NULL) {
             break;
         }
@@ -61,9 +58,8 @@ int main(void) {
 
         if (movePlayer(&player, command)) {
             player.moveCount++;
-        }
-        else {
-            printf("Can't move. Wall or wrong input.\n");
+        } else {
+            printf("Can't move. Wall or Wrong input.\n");
         }
     }
 
@@ -74,14 +70,14 @@ void printMaze(Player player) {
     int row;
     int col;
 
-    printf("\nKey: %s | Moved: %d\n", player.hasKey ? "collected" : "uncollected", player.moveCount);
+    printf("\nKey: %s | Moved: %d\n",
+        player.hasKey ? "Acquired" : "Not acquired", player.moveCount);
 
     for (row = 0; row < ROWS; row++) {
         for (col = 0; col < COLS; col++) {
             if (row == player.row && col == player.col) {
                 printf("P");
-            }
-            else {
+            } else {
                 printf("%c", maze[row][col]);
             }
         }
@@ -89,7 +85,7 @@ void printMaze(Player player) {
     }
 }
 
-int movePlayer(Player* player, char command) {
+int movePlayer(Player *player, char command) {
     int nextRow = player->row;
     int nextCol = player->col;
 
@@ -114,33 +110,26 @@ int movePlayer(Player* player, char command) {
         return 0;
     }
 
-    if (nextRow < 0 || nextRow >= ROWS || nextCol < 0 || nextCol >= COLS) {
-        return 0;
-    }
-
     if (maze[nextRow][nextCol] == '#') {
         return 0;
     }
 
-    if (maze[nextRow][nextCol] == 'E' && player->hasKey == 0) {
-        printf("You can't exit because you don't have a key.\n");
+    if (maze[nextRow][nextCol] == 'E' && !player->hasKey) {
+        printf("Yon can't exit becuase you don't have the key.\n");
         return 0;
     }
 
     if (maze[nextRow][nextCol] == 'K') {
         player->hasKey = 1;
         maze[nextRow][nextCol] = '.';
-        printf("Key collected!\n");
+        printf("Key acquired!\n");
     }
 
     player->row = nextRow;
     player->col = nextCol;
-
     return 1;
 }
 
 int checkGameClear(Player player) {
-    if (maze[player.row][play.col] == 'E' && player.hasKey == 1) {
-        return 1;
-    }
+    return maze[player.row][player.col] == 'E' && player.hasKey;
 }
