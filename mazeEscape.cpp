@@ -128,8 +128,8 @@ void showInstructions(void) {
     printf("- A: move left\n");
     printf("- S: move down\n");
     printf("- D: move right\n");
-    printf("- Q: give up\n");
-    printf("- K: key, E: exit, T: trap\n");
+    printf("- Q: give up\n\n");
+    printf("- K: key, E: exit, T: trap\n\n");
     printf("- You need to get the key and reach the exit to move on to the next stage.\n");
     printf("- If you hit a trap, your health goes down by 1, and the game ends if your health hits 0.\n");
     printf("- Every time you move, your move count goes up, and your score is calculated based on your remaining health and number of moves.\n");
@@ -139,7 +139,7 @@ void showMaze(const char map[ROWS][COLS + 1], const Player *player, int stageNum
     int row;
     int col;
 
-    printf("\n[STAGE %d]  HEALTH: %d  KEY: %s  MOVED: %d  SCORE: %d\n", stageNumber, player->health, player->hasKey ? "획득" : "없음", player->moveCount, player->score);
+    printf("\n[STAGE %d]  HEALTH: %d  KEY: %s  MOVED: %d  SCORE: %d\n", stageNumber, player->health, player->hasKey ? "collected" : "not collected", player->moveCount, player->score);
 
     for (row = 0; row < ROWS; row++) {
         for (col = 0; col < COLS; col++) {
@@ -175,19 +175,19 @@ int movePlayer(char map[ROWS][COLS + 1], Player *player, char command) {
         nextCol++;
         break;
     default:
-        printf("Enter one of W, A, S, D.\n");
+        printf("\nEnter one of W, A, S, D.\n");
         return 0;
     }
 
     target = map[nextRow][nextCol];
 
     if (target == '#') {
-        printf("Can't move, you're blocked by the wall.\n");
+        printf("\nCan't move, you're blocked by the wall.\n");
         return 0;
     }
 
     if (target == 'E' && !player->hasKey) {
-        printf("Can't get through the exit because you don't have the key.\n");
+        printf("\nCan't get through the exit because you don't have the key.\n");
         return 0;
     }
 
@@ -198,11 +198,11 @@ int movePlayer(char map[ROWS][COLS + 1], Player *player, char command) {
     if (target == 'K') {
         player->hasKey = 1;
         map[nextRow][nextCol] = '.';
-        printf("Key collected!\n");
+        printf("\nKey collected!\n");
     } else if (target == 'T') {
         player->health--;
         map[nextRow][nextCol] = '.';
-        printf("Caught in a trap. Health decreased by 1.\n");
+        printf("\nCaught in a trap. Health decreased by 1.\n");
     }
 
     return 1;
@@ -231,7 +231,7 @@ int playStage(int stageIndex, Player *player) {
             return 1;
         }
 
-        printf("W/A/S/D: Move, Q: Give Up: ");
+        printf("\nW/A/S/D: Move, Q: Give Up: ");
 
         if (fgets(input, sizeof(input), stdin) == NULL) {
             return 0;
@@ -240,7 +240,7 @@ int playStage(int stageIndex, Player *player) {
         command = input[0];
 
         if (command == 'q' || command == 'Q') {
-            printf("Game gived up.\n");
+            printf("\nGame gived up.\n");
             return 0;
         }
 
